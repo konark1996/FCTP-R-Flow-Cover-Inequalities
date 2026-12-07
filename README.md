@@ -34,36 +34,24 @@ The FCTP-R considers a transportation network consisting of a set of supply node
 
 ## Mathematical Formulation
 
-The revenue-based Fixed-Charge Transportation Problem (FCTP-R) is formulated as:
+The revenue-based Fixed-Charge Transportation Problem (FCTP-R) is formulated as follows:
 
 $$
-\max \quad
-\sum_{i \in I}\sum_{j \in J}
-(p_j-c_{ij})x_{ij}
--
-\sum_{i \in I}\sum_{j \in J}f_{ij}y_{ij}
-$$
-
-Subject to:
-
-$$
-\sum_{j \in J}x_{ij}\leq s_i
-\qquad \forall i\in I
-$$
-
-$$
-\sum_{i \in I}x_{ij}\leq d_j
-\qquad \forall j\in J
-$$
-
-$$
-x_{ij}\leq m_{ij}y_{ij}
-\qquad \forall i\in I,\ j\in J
-$$
-
-$$
-x_{ij}\geq 0,\qquad y_{ij}\in\{0,1\}
-\qquad \forall i\in I,\ j\in J
+\begin{aligned}
+\max \quad & \sum_{i \in I}\sum_{j \in J}(p_j-c_{ij})x_{ij}
+-\sum_{i \in I}\sum_{j \in J}f_{ij}y_{ij}\\
+\text{s.t.}\quad
+& \sum_{j \in J}x_{ij}\leq s_i,
+&& \forall i\in I,\\
+& \sum_{i \in I}x_{ij}\leq d_j,
+&& \forall j\in J,\\
+& x_{ij}\leq m_{ij}y_{ij},
+&& \forall i\in I,\ j\in J,\\
+& x_{ij}\geq 0,
+&& \forall i\in I,\ j\in J,\\
+& y_{ij}\in\{0,1\},
+&& \forall i\in I,\ j\in J.
+\end{aligned}
 $$
 
 where
@@ -71,7 +59,8 @@ where
 $$
 m_{ij}=\min\{s_i,d_j\}.
 $$
-Here, \(x_{ij}\) represents the quantity transported from supply node \(i\) to demand node \(j\), while \(y_{ij}\) indicates whether the corresponding route is activated.
+
+Here, \(x_{ij}\) represents the quantity transported from supply node \(i\) to demand node \(j\), while \(y_{ij}\) indicates whether the corresponding route is activated. The parameters \(s_i\) and \(d_j\) denote the supply capacity of node \(i\) and the demand limit of node \(j\), respectively. The parameters \(p_j\), \(c_{ij}\), and \(f_{ij}\) represent the unit revenue, unit transportation cost, and fixed cost associated with route \((i,j)\), respectively.
 
 ## Implementation
 
