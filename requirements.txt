@@ -1,0 +1,9 @@
+# Python dependencies for the FCTP-R experiments
+# Install with: python -m pip install -r requirements.txt
+# Install/configure the CPLEX Python API separately using your IBM CPLEX
+# Optimization Studio installation and license.
+
+pyomo
+numpy
+pandas
+openpyxl
